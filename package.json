@@ -1,0 +1,44 @@
+{
+  "name": "agent-panel-bridge",
+  "displayName": "Agent Panel Bridge",
+  "description": "Send messages between AI agents' native VS Code chat panels through a local MCP bridge.",
+  "publisher": "local",
+  "version": "0.2.0",
+  "license": "MIT",
+  "author": "yjj230609",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yjj230609/agent-panel-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yjj230609/agent-panel-bridge/issues"
+  },
+  "homepage": "https://github.com/yjj230609/agent-panel-bridge#readme",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "engines": { "vscode": "^1.96.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "configuration": {
+      "title": "Agent Panel Bridge",
+      "properties": {
+        "agentPanelBridge.antigravityServer": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Path to the antigravity-bridge MCP server (mcp/server.mjs). Required for Antigravity delivery."
+        }
+      }
+    },
+    "commands": [
+      { "command": "agentPanelBridge.enable", "title": "Agent Panel Bridge: Enable in This Workspace" },
+      { "command": "agentPanelBridge.pause", "title": "Agent Panel Bridge: Pause in This Workspace" },
+      { "command": "agentPanelBridge.send", "title": "Agent Panel Bridge: Send Message" },
+      { "command": "agentPanelBridge.status", "title": "Agent Panel Bridge: Show Status" }
+    ]
+  }
+}
