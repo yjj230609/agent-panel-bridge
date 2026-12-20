@@ -15,10 +15,10 @@ function zip(entries){
  tail.writeUInt32LE(dir.length,12);tail.writeUInt32LE(offset,16)
  return Buffer.concat([...data,dir,tail])
 }
-const files=['package.json','extension.js','agents.js','antigravity.js','mailbox.js','mcp.js','native-panel.ps1','register-mcp.js','README.md']
+const files=['package.json','extension.js','agents.js','antigravity.js','mailbox.js','mcp.js','native-panel.ps1','register-mcp.js','README.md','icon.png']
 const entries={}
 for(const f of files)entries['extension/'+f]=fs.readFileSync(f)
-entries['[Content_Types].xml']='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+Object.entries({vsixmanifest:'text/xml',js:'application/javascript',html:'text/html',json:'application/json',md:'text/markdown',ps1:'text/plain'}).map(([e,t])=>'<Default Extension="'+e+'" ContentType="'+t+'"/>').join('')+'</Types>'
+entries['[Content_Types].xml']='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+Object.entries({vsixmanifest:'text/xml',js:'application/javascript',html:'text/html',json:'application/json',md:'text/markdown',ps1:'text/plain',png:'image/png'}).map(([e,t])=>'<Default Extension="'+e+'" ContentType="'+t+'"/>').join('')+'</Types>'
 entries['extension.vsixmanifest']=`<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"><Metadata><Identity Language="en-US" Id="${esc(m.name)}" Version="${esc(m.version)}" Publisher="${esc(m.publisher)}"/><DisplayName>${esc(m.displayName)}</DisplayName><Description xml:space="preserve">${esc(m.description)}</Description><Tags>agents,mcp</Tags><Categories>Other</Categories><GalleryFlags>Public</GalleryFlags><Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="${esc(m.engines.vscode)}"/><Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="ui"/><Property Id="Microsoft.VisualStudio.Code.ExecutesCode" Value="true"/></Properties></Metadata><Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation><Dependencies/><Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/><Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/></Assets></PackageManifest>`
 const out=m.name+'-'+m.version+'.vsix'
 fs.writeFileSync(out,zip(entries))

@@ -15,7 +15,7 @@ The bridge is Windows-only. It uses the native UI Automation controls of the VS 
 
 ```sh
 node build.js
-code --install-extension agent-panel-bridge-0.2.0.vsix --force
+code --install-extension agent-panel-bridge-0.2.1.vsix --force
 ```
 
 Reload the VS Code window after installing a new build.

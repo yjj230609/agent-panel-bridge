@@ -3,8 +3,9 @@
   "displayName": "Agent Panel Bridge",
   "description": "Send messages between AI agents' native VS Code chat panels through a local MCP bridge.",
   "publisher": "local",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
+  "icon": "icon.png",
   "author": "yjj230609",
   "repository": {
     "type": "git",
